@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bala Ramkumar — Portfolio</title>
+  <meta name="description" content="Bala Ramkumar — Statistics & Data Science at UMass Amherst. Projects in sports analytics, machine learning, and mobile apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Organic "wobble" filter: gives Inter Black the hand-cut, melty feel of the inspiration's display type -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.012 0.02;0.016 0.026;0.012 0.02" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- ===== Intro ===== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <svg class="intro-svg" viewBox="0 0 600 600">
+      <defs>
+        <path id="arcTop" d="M 159 351 A 150 150 0 1 1 441 351" />
+        <path id="arcBot" d="M 116 429 A 225 225 0 0 0 484 429" />
+      </defs>
+      <g class="intro-ring">
+        <text class="intro-solid" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">BALA RAMKUMAR</textPath></text>
+        <text class="intro-outline" text-anchor="middle"><textPath href="#arcBot" startOffset="50%">DATA '28</textPath></text>
+      </g>
+      <g class="intro-globe">
+        <circle cx="300" cy="300" r="100" class="g-fill" />
+        <g class="g-lines">
+          <ellipse cx="300" cy="300" rx="100" ry="34" />
+          <ellipse cx="300" cy="300" rx="100" ry="68" />
+          <line x1="200" y1="300" x2="400" y2="300" />
+          <ellipse class="g-mer" cx="300" cy="300" rx="34" ry="100" />
+          <ellipse class="g-mer g-mer2" cx="300" cy="300" rx="68" ry="100" />
+          <line x1="300" y1="200" x2="300" y2="400" />
+        </g>
+        <circle cx="300" cy="300" r="100" class="g-edge" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-mark">BR</span>
+      <span class="brand-name">BALA RAMKUMAR</span>
+    </a>
+    <span class="live"><i></i>BUILDING</span>
+    <span class="clock" id="clock">--:--:-- ET</span>
+    <nav class="nav">
+      <a href="#about" class="wipe" data-label="About">About</a>
+      <a href="#projects" class="wipe" data-label="Projects">Projects</a>
+      <a href="#experience" class="wipe" data-label="Experience">Experience</a>
+      <a href="#awards" class="wipe" data-label="Awards">Awards</a>
+      <a href="#contact" class="wipe" data-label="Contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ===== Dashboard hero ===== -->
+    <section class="dash">
+      <div class="col col-left">
+        <h1 class="hero-name" data-reveal>Bala K.<br/>Ramkumar</h1>
+        <p class="label" data-reveal>Statistics &amp; Data Science · UMass Amherst</p>
+
+        <div class="tiles" data-reveal>
+          <div class="tile t-yellow">
+            <span class="tile-ico">◆</span>
+            <b class="odo" data-value="3.914">3.914</b>
+            <small>Cumulative GPA</small>
+          </div>
+          <div class="tile t-purple">
+            <span class="tile-ico">●</span>
+            <b class="odo" data-value="3,376">3,376</b>
+            <small>Games backtested</small>
+          </div>
+          <div class="tile t-green">
+            <span class="tile-ico">▲</span>
+            <b class="odo" data-value="150+">150+</b>
+            <small>Prospects ranked</small>
+          </div>
+          <div class="tile t-peach">
+            <span class="tile-ico">★</span>
+            <b class="odo" data-value="25,000+">25,000+</b>
+            <small>DECA field · top ~4–10%</small>
+          </div>
+        </div>
+
+        <div class="mini-ticker" data-reveal>
+          <div class="mini-track">
+            <span><b>B.S.</b> STATS &amp; DS</span><span class="pill p-purple">MINOR · BUSINESS</span><span><b>CLASS</b> OF 2028</span><span class="pill p-orange">HONORS</span>
+            <span><b>B.S.</b> STATS &amp; DS</span><span class="pill p-purple">MINOR · BUSINESS</span><span><b>CLASS</b> OF 2028</span><span class="pill p-orange">HONORS</span>
+          </div>
+        </div>
+
+        <div class="block" data-reveal>
+          <div class="block-head"><span>150+ prospects, one dot each</span><span class="muted">NBA model</span></div>
+          <div class="dotgrid" id="dotgrid" aria-hidden="true"></div>
+        </div>
+
+        <div class="block" data-reveal>
+          <div class="block-head"><span>Now</span></div>
+          <div class="feed" id="feed">
+            <span class="pill p-orange feed-tag">FOUNDER</span>
+            <span class="feed-mid">BUILDING</span>
+            <span class="pill p-ink feed-what">NEARBY APP</span>
+            <span class="muted feed-when">JUL 2026 →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col col-center">
+        <div class="geo" data-reveal>
+          <div class="geo-head">
+            <span class="label">Based in</span>
+            <b>Harvard, MA</b>
+            <span class="muted coord">42.50°N · 71.58°W</span>
+          </div>
+          <div class="globe-wrap">
+            <canvas id="globe" role="img" aria-label="Interactive globe showing the distance from your time zone to Harvard, Massachusetts, and the places Bala has studied"></canvas>
+            <div class="globe-tip" id="globeTip" hidden></div>
+          </div>
+          <div class="geo-read">
+            <div class="read r-purple"><small>You → me</small><b id="geoDist">—</b></div>
+            <div class="read r-yellow"><small>Time difference</small><b id="geoTime">—</b></div>
+            <div class="read r-green"><small>Your time zone</small><b id="geoZone">—</b></div>
+          </div>
+          <div class="geo-steps" id="geoSteps" hidden></div>
+          <div class="geo-btns" role="group" aria-label="Globe views">
+            <button class="chipbtn wipe" data-view="you" data-label="You → me">You → me</button>
+            <button class="chipbtn wipe" data-view="path" data-label="My path">My path</button>
+            <button class="chipbtn wipe" data-view="travel" data-label="Travels">Travels</button>
+            <button class="chipbtn wipe" data-view="wish" data-label="Want to go">Want to go</button>
+          </div>
+          <p class="geo-note muted">Your location is a rough guess from your time zone. Nothing is tracked or stored.</p>
+        </div>
+        <a href="#projects" class="cta" data-reveal>
+          <span class="cta-shadow"></span>
+          <span class="cta-face wipe" data-label="See my work">
+            <span class="cta-disc"><svg viewBox="0 0 10 10"><path d="M3 2 L8 5 L3 8z" fill="currentColor"/></svg></span>
+            See my work
+          </span>
+        </a>
+      </div>
+
+      <div class="col col-right">
+        <div class="big-stat" data-reveal>
+          <b class="odo" data-value="~65%">~65%</b>
+          <p class="label">NFL model accuracy · 2014–2026</p>
+        </div>
+
+        <div class="block" data-reveal>
+          <div class="block-head"><span>Top tools</span><span class="muted">projects using</span></div>
+          <ol class="ranks" id="ranks">
+            <li style="--w:100%;--c:var(--orange)"><i>1</i><span>Python</span><b>5</b></li>
+            <li style="--w:40%;--c:var(--purple)"><i>2</i><span>Power BI</span><b>2</b></li>
+            <li style="--w:40%;--c:var(--ink)"><i>3</i><span>React Native</span><b>2</b></li>
+            <li style="--w:20%;--c:var(--purple)"><i>4</i><span>Tableau</span><b>1</b></li>
+            <li style="--w:20%;--c:var(--pink)"><i>5</i><span>Claude API</span><b>1</b></li>
+          </ol>
+        </div>
+
+        <div class="block" data-reveal>
+          <div class="block-head"><span>Highlights</span><span class="muted">when</span></div>
+          <ul class="dots-list">
+            <li><span>Commonwealth Honors</span><em class="dotbar" style="--n:10"></em><b>2026</b></li>
+            <li><span>DECA ICDC qualifier</span><em class="dotbar" style="--n:9"></em><b>2026</b></li>
+            <li><span>Dean's List · UConn</span><em class="dotbar" style="--n:8"></em><b>2026</b></li>
+            <li><span>Blanchard Scholarship</span><em class="dotbar" style="--n:7"></em><b>2025</b></li>
+            <li><span>BPA State · 1st</span><em class="dotbar" style="--n:6"></em><b>2025</b></li>
+          </ul>
+        </div>
+
+        <div class="block" data-reveal>
+          <div class="block-head"><span>Stack</span><span class="muted">daily drivers</span></div>
+          <div class="stack-strip">
+            <span class="sq">PY</span><span class="sq sq-o">SQL</span><span class="sq sq-p">R</span><span class="sq sq-b">JS</span>
+            <span class="strip-num"><b>9+</b>tools</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Big ticker ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Statistics &amp; Data Science</span><i class="pill p-purple">CourtCoach</i><span>Sports analytics</span><i class="pill p-orange">NFL Prediction Lab</i><span>Machine learning</span><i class="pill p-green">Nearby</i><span>Dashboards</span><i class="pill p-yellow">NBA Draft Model</i>
+        <span>Statistics &amp; Data Science</span><i class="pill p-purple">CourtCoach</i><span>Sports analytics</span><i class="pill p-orange">NFL Prediction Lab</i><span>Machine learning</span><i class="pill p-green">Nearby</i><span>Dashboards</span><i class="pill p-yellow">NBA Draft Model</i>
+      </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section class="section about" id="about">
+      <span class="label muted" data-reveal>About</span>
+      <p class="about-lede" data-reveal>Honors Statistics &amp; Data Science student at UMass Amherst, in it for <em>the love of the game</em>.</p>
+      <p class="about-body" data-reveal>I use data and technology to build projects that solve real-world problems, with a particular interest in sports analytics, data visualization and product development. I'm always looking for chances to learn, collaborate and turn ideas into useful things.</p>
+
+      <div class="interests">
+        <div class="sub-head" data-reveal><span class="label">Off the clock</span></div>
+        <div class="int-grid">
+          <article class="int" style="--tc: var(--t-blue)" data-reveal tabindex="0">
+            <span class="int-k">01 · Geography</span>
+            <h3 class="int-t">Maps &amp; places</h3>
+            <p>The goal is all 197 countries. 28 places and 8 countries down, with a top 10 lined up next.</p>
+            <div class="int-chips"><i class="pill p-blue">8 / 197 countries</i><i class="pill p-blue">3 continents</i><i class="pill t-wish">Top 10 next</i></div>
+            <svg class="int-art int-orbit" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22"/><ellipse cx="30" cy="30" rx="22" ry="8"/><ellipse cx="30" cy="30" rx="9" ry="22"/></svg>
+            <div class="int-back"><b>Next stop?</b><span>Beijing, Cape Town, Honolulu, Curaçao, Singapore, Lima, Athens, Riyadh, Dar es Salaam, Bern.</span><a href="#top" class="int-link" data-globe="wish">See them on the globe ↑</a></div>
+          </article>
+
+          <article class="int" style="--tc: var(--t-green)" data-reveal tabindex="0">
+            <span class="int-k">02 · Sports &amp; analytics</span>
+            <h3 class="int-t">Player, fan, stat-head</h3>
+            <p>Played soccer, swimming and tennis in high school. All-time favorite: <strong>Cam Newton</strong>.</p>
+            <div class="int-chips"><i class="pill t-panthers">Panthers</i><i class="pill t-city">Man City</i><i class="pill t-celtics">Celtics</i><i class="pill t-sox">Red Sox</i></div>
+            <svg class="int-art int-bars" viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="34" width="8" height="18"/><rect x="20" y="24" width="8" height="28"/><rect x="32" y="14" width="8" height="38"/><rect x="44" y="28" width="8" height="24"/></svg>
+            <div class="int-back"><b>Keep pounding.</b><span>Fantasy football and basketball are where I put the numbers to work, same as my projects.</span><a href="#projects" class="int-link">See the projects ↓</a></div>
+          </article>
+
+          <article class="int" style="--tc: var(--t-peach)" data-reveal tabindex="0">
+            <span class="int-k">03 · Music</span>
+            <h3 class="int-t">Always on shuffle</h3>
+            <p>A huge music fan. Hip-hop, pop and R&amp;B lead the mix, but almost every genre makes it in.</p>
+            <p class="sotd" id="songOfDay"></p>
+            <div class="int-chips"><i class="pill p-orange">Hip-hop</i><i class="pill p-purple">Pop</i><i class="pill p-ink">R&amp;B</i><i class="pill p-green">Indie</i><i class="pill p-yellow">Latin</i></div>
+            <div class="int-art int-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="int-back"><b>Press play.</b><span>Hip-hop to indie to Latin, sometimes in the same ten minutes.</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section" id="projects">
+      <div class="sec-head" data-reveal>
+        <h2 class="sec-title">Projects</h2>
+        <span class="sec-count">05</span>
+      </div>
+
+      <div class="cards">
+        <article class="card c-purple" data-reveal>
+          <div class="card-top"><span class="pill p-ink">In progress</span><span class="muted">2026</span></div>
+          <h3>CourtCoach</h3>
+          <p class="card-sub">AI basketball coaching app</p>
+          <p>A mobile app that watches your drills through the phone camera, tracks your pose, and speaks personalized coaching tips in real time, then summarizes your whole session.</p>
+          <div class="card-stat"><b>8s</b><span>Claude API<br/>feedback loop</span></div>
+          <div class="chips"><span>React Native</span><span>Expo</span><span>MediaPipe</span><span>Claude API</span></div>
+          <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/CourtCoach" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+
+        <article class="card c-orange" data-reveal>
+          <div class="card-top"><span class="pill p-ink">Model</span><span class="muted">2026</span></div>
+          <h3>NFL Matchup Prediction Lab</h3>
+          <p class="card-sub">Win-probability model</p>
+          <p>An end-to-end NFL win-probability model on play-by-play data since 2003, comparing logistic regression, LightGBM and Elo. Log loss lands within 0.02 of the closing betting market.</p>
+          <div class="card-stats">
+            <div class="card-stat"><b>~65%</b><span>accuracy</span></div>
+            <div class="card-stat"><b>3,376</b><span>games<br/>backtested</span></div>
+            <div class="card-stat"><b>33</b><span>pregame<br/>features</span></div>
+          </div>
+          <div class="chips"><span>Python</span><span>LightGBM</span><span>Elo</span><span>EPA/play</span></div>
+        </article>
+
+        <article class="card c-blue has-img" data-reveal>
+          <div class="card-img"><img src="assets/nba-draft.png" alt="Tableau dashboard ranking 2026 NBA prospects against superstar benchmarks" loading="lazy" /></div>
+          <div class="card-top"><span class="pill p-ink">Dashboard</span><span class="muted">2026</span></div>
+          <h3>NBA Draft Superstar Predictor</h3>
+          <p class="card-sub">Tableau · Excel · Python</p>
+          <p>A weighted composite scoring framework that compares 2026 prospects to the college profiles of NBA superstars, using Z-score normalization, archetype similarity, and benchmark reference lines.</p>
+          <div class="card-stat"><b>150+</b><span>prospects<br/>scored</span></div>
+          <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/NBA-Draft-Prospect-Superstar-Predictor" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+
+        <article class="card c-green has-img" data-reveal>
+          <div class="card-img"><img src="assets/nfl-fantasy.png" alt="Power BI fantasy football dashboard comparing 2024 and 2025 seasons" loading="lazy" /></div>
+          <div class="card-top"><span class="pill p-ink">Dashboard</span><span class="muted">2026</span></div>
+          <h3>NFL Fantasy Football Trends</h3>
+          <p class="card-sub">Power BI · DAX</p>
+          <p>Compares player usage, efficiency and PPR production across the 2024 and 2025 seasons on a star-schema model, surfacing consistent performers, breakouts and regression risks.</p>
+          <div class="chips"><span>Power BI</span><span>DAX</span><span>Data modeling</span></div>
+          <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/Microsoft-PowerBI-NFL-Fantasy-Football-Project" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+
+        <article class="card c-yellow has-img" data-reveal>
+          <div class="card-img"><img src="assets/spotify.png" alt="Power BI dashboard of personal Spotify listening history" loading="lazy" /></div>
+          <div class="card-top"><span class="pill p-ink">Analytics</span><span class="muted">2025</span></div>
+          <h3>Spotify Listening Analytics</h3>
+          <p class="card-sub">Python · pandas · Power BI</p>
+          <p>Turns my raw Spotify streaming export into an interactive dashboard: top artists, listening trends over time, and when in the week I actually listen.</p>
+          <div class="chips"><span>Python</span><span>pandas</span><span>Power BI</span></div>
+          <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/Spotify-Listening-Analytics-Project" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section" id="experience">
+      <div class="sec-head" data-reveal>
+        <h2 class="sec-title">Experience</h2>
+        <span class="sec-count">06</span>
+      </div>
+      <ol class="xp">
+        <li data-reveal>
+          <i>1</i>
+          <div><h3>Nearby <span class="pill p-green">Founder</span></h3><p class="muted">Founder / Lead Developer · Self-employed · Amherst, MA</p>
+            <p>Founded and co-developed a real-time campus mapping app, owning both the technical build and the business strategy. It runs on a PostGIS backend, with geospatial search and a weighted algorithm that ranks nearby activities by time, distance and reliability. I turn student feedback into new features, and run the product roadmap, marketing and team goals.</p></div>
+          <span class="when">Jul 2026 – Now</span>
+        </li>
+        <li data-reveal>
+          <i>2</i>
+          <div><h3>iD Tech Camps</h3><p class="muted">Tech Camp Instructor · Waltham, MA</p>
+            <p>Led daily activities at a technology summer camp, guiding campers through hands-on Python and Minecraft game development projects, encouraging collaboration and problem-solving, and keeping the environment positive, inclusive and safe.</p></div>
+          <span class="when">Jun – Aug 2026</span>
+        </li>
+        <li data-reveal>
+          <i>3</i>
+          <div><h3>DECA <span class="pill p-orange">ICDC 2026</span></h3><p class="muted">Member / Competitor · UConn chapter</p>
+            <p>Selected to compete internationally at DECA ICDC 2026, qualifying among the top ~4–10% of 25,000+ members, after weekly case-study practice, role-play simulations and event prep.</p></div>
+          <span class="when">Sep 2025 – May 2026</span>
+        </li>
+        <li data-reveal>
+          <i>4</i>
+          <div><h3>U.S. Soccer Federation <span class="pill p-blue">4+ years</span></h3><p class="muted">USSF Certified Soccer Referee</p>
+            <p>Officiated competitive youth soccer matches, enforcing the rules and keeping play fair and safe in a fast-paced environment. Managed game flow, communicated decisions clearly to players and coaches, and handled conflicts calmly under pressure.</p></div>
+          <span class="when">Jun 2021 – Aug 2025</span>
+        </li>
+        <li data-reveal>
+          <i>5</i>
+          <div><h3>Harvard Public Schools</h3><p class="muted">Member, Student Advisory Council · Harvard, MA</p>
+            <p>Worked with district administrators and school leadership on operations, student concerns and policy ideas, representing the student body and helping plan school-wide initiatives and events.</p></div>
+          <span class="when">Sep 2024 – Jun 2025</span>
+        </li>
+        <li data-reveal>
+          <i>6</i>
+          <div><h3>Peak Innovations</h3><p class="muted">Product Engineering Intern · Remote</p>
+            <p>Contributed to CAD development and product redesign for a lacrosse helmet prototype as part of an eight-week consulting engagement. Conducted engineering research, collaborated with teammates and company stakeholders through iterative design reviews, and presented final prototype recommendations directly to the company founder.</p></div>
+          <span class="when">Sep 2024 – Jan 2025</span>
+        </li>
+      </ol>
+
+      <div class="sub-head" data-reveal><span class="label">Volunteering</span></div>
+      <ul class="vol">
+        <li data-reveal><div><h4>Peer Tutor <span class="muted">· National Honor Society</span></h4><p>Tutored a younger student one-on-one, reinforcing coursework and study habits.</p></div><span class="when">Sep 2024 – Jun 2025</span></li>
+        <li data-reveal><div><h4>Volunteer <span class="muted">· New England Shirdi Sai Baba Temple</span></h4><p>Ran the information desk, set up and broke down events, and helped run food service and community activities.</p></div><span class="when">Sep 2023 – Sep 2024</span></li>
+      </ul>
+
+      <div class="sub-head" data-reveal><span class="label">Education</span></div>
+      <div class="edu" data-reveal>
+        <div class="edu-l">
+          <span class="label">Now</span>
+          <h3>UMass Amherst</h3>
+          <p>B.S. Statistics &amp; Data Science · Minor in Business · Expected May 2028</p>
+          <div class="chips"><span>Commonwealth Honors College</span><span>McCormack Sport Analytics Club</span><span>Google Developer Student Club</span><span>MassAI</span></div>
+        </div>
+        <div class="edu-r">
+          <b class="odo" data-value="3.914">3.914</b><span class="label">/ 4.00 GPA</span>
+        </div>
+      </div>
+      <div class="schools">
+        <div class="school" data-reveal>
+          <span class="when">Sep 2025 – May 2026</span>
+          <h4>University of Connecticut</h4>
+          <p>B.S. Data Science &amp; Engineering</p>
+          <div class="chips"><span>DECA</span><span>Business Management Society</span><span>Sports Business Association</span><span>Geography Club</span></div>
+        </div>
+        <div class="school" data-reveal>
+          <span class="when">Sep 2023 – Jun 2025 · Grades 11–12</span>
+          <h4>The Bromfield School</h4>
+          <p>Harvard, MA</p>
+          <div class="chips"><span>Varsity Tennis Captain</span><span>BPA Finalist &amp; Winner</span><span>Senior Student Government</span><span>Student Council</span><span>Student Advisory Council</span><span>3D Printing Club VP</span><span>National Honor Society</span><span>Varsity Soccer</span><span>Varsity Swim</span><span>Peer Tutor</span></div>
+        </div>
+        <div class="school" data-reveal>
+          <span class="when">Sep 2021 – Jun 2023 · Grades 9–10</span>
+          <h4>Weymouth High School</h4>
+          <p>Weymouth, MA</p>
+          <div class="chips"><span>Varsity Soccer</span><span>Varsity Tennis</span><span>Homework Hotspot Tutor</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Awards ===== -->
+    <section class="section" id="awards">
+      <div class="sec-head" data-reveal>
+        <h2 class="sec-title">Awards</h2>
+        <span class="sec-count">10</span>
+      </div>
+      <ul class="awards">
+        <li data-reveal><span class="pill p-purple">Honors</span><span class="aw">UMass Commonwealth Honors College</span><span class="when">Sep 2026</span></li>
+        <li data-reveal><span class="pill p-orange">Top ~4–10%</span><span class="aw">DECA ICDC 2026 international qualifier</span><span class="when">2026</span></li>
+        <li data-reveal><span class="pill p-blue">Dean's List</span><span class="aw">UConn Fall 2025 Dean's List</span><span class="when">Jan 2026</span></li>
+        <li data-reveal><span class="pill p-gold">Scholarship</span><span class="aw">Margaret Bromfield Blanchard Scholarship</span><span class="when">Jun 2025</span></li>
+        <li data-reveal><span class="pill p-purple">Certificate</span><span class="aw">Global Competency Certificate · The Bromfield School</span><span class="when">Jun 2025</span></li>
+        <li data-reveal><span class="pill p-gold">1st Place</span><span class="aw">BPA State Leadership Conference · Advanced Word Processing</span><span class="when">Mar 2025</span></li>
+        <li data-reveal><span class="pill p-green">4th Place</span><span class="aw">BPA State Leadership Conference · Python Programming Open Exam</span><span class="when">Mar 2025</span></li>
+        <li data-reveal><span class="pill p-ink">Member</span><span class="aw">National Honor Society · The Bromfield School</span><span class="when">Jun 2024</span></li>
+        <li data-reveal><span class="pill p-green">3rd Place</span><span class="aw">BPA State Leadership Conference · Financial Analyst Team</span><span class="when">Mar 2024</span></li>
+        <li data-reveal><span class="pill p-green">3rd Place</span><span class="aw">BPA State Leadership Conference · Intermediate Word Processing</span><span class="when">Mar 2024</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <div class="sec-head" data-reveal>
+        <h2 class="sec-title">Toolkit</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-col" data-reveal><span class="label">Programming</span><div class="chips big"><span>Python</span><span>JavaScript</span><span>R</span><span>Jupyter</span><span>React Native</span></div></div>
+        <div class="skill-col" data-reveal><span class="label">Data &amp; Analytics</span><div class="chips big"><span>pandas</span><span>SQL</span><span>Power BI</span><span>Tableau</span><span>LightGBM</span><span>PostGIS</span></div></div>
+        <div class="skill-col" data-reveal><span class="label">Tools</span><div class="chips big"><span>Git / GitHub</span><span>Excel</span><span>REST APIs</span><span>Claude API</span><span>DaVinci Resolve</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <h2 class="contact-title" data-reveal>Let's build<br/>something.</h2>
+      <div class="contact-btns" data-reveal>
+        <a class="cta small" href="mailto:balaramkumarjobs@gmail.com"><span class="cta-shadow"></span><span class="cta-face wipe" data-label="Email me">Email me</span></a>
+        <a class="cta small alt" href="https://linkedin.com/in/bala-ramkumar" target="_blank" rel="noopener"><span class="cta-shadow"></span><span class="cta-face wipe" data-label="LinkedIn ↗">LinkedIn ↗</span></a>
+        <a class="cta small alt" href="https://github.com/BalaRamkumar7" target="_blank" rel="noopener"><span class="cta-shadow"></span><span class="cta-face wipe" data-label="GitHub ↗">GitHub ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="qotd" id="quoteOfDay"></p>
+    <span>© 2026 Bala Ramkumar</span>
+    <span class="muted">Set in Inter · Built by hand</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="script.js"></script>
+  <script src="globe.js"></script>
+  <script src="daily.js"></script>
+</body>
+</html>
