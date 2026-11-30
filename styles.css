@@ -553,18 +553,15 @@ img { max-width: 100%; display: block; }
 @media (max-width: 860px) { .int-grid { grid-template-columns: minmax(0, 1fr); } .int { min-height: 0; } }
 .t-wish { background: #f39bd0; color: #3a0a28; }
 
-/* ---------- song + quote of the day ---------- */
-.sotd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0 0 !important; padding: 8px 10px; border-radius: 6px; background: var(--ink); color: var(--bg); width: fit-content; max-width: 100%; }
-.sotd small { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--orange); }
-.sotd b { font-size: 15px; font-weight: 900; letter-spacing: -.03em; }
-.sotd span { font-size: 13px; font-weight: 600; opacity: .7; }
+/* ---------- song + quote of the day (on the card backs) ---------- */
 .foot { flex-wrap: wrap; }
-.qotd { flex-basis: 100%; margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; }
-.qotd:empty { display: none; }
-.qotd small { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-2); }
-.qotd q { font-weight: 800; letter-spacing: -.02em; quotes: "“" "”"; }
-.qotd cite { font-style: normal; font-weight: 600; color: var(--ink-2); }
-.qotd cite::before { content: "— "; }
+.daily { display: flex; flex-direction: column; gap: 5px; }
+.daily small { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--orange); }
+.int-back .daily span { font-size: 14.5px; font-weight: 700; color: var(--purple); }
+.daily q { font-size: clamp(17px, 1.45vw, 20px); font-weight: 900; letter-spacing: -.035em; line-height: 1.08; color: #fff; quotes: "“" "”"; max-width: 26ch; }
+.daily cite { font-style: normal; font-size: 13px; font-weight: 700; color: var(--purple); }
+.daily cite::before { content: "— "; }
+.daily + span { font-size: 13px !important; opacity: .75; }
 
 /* ---------- hero cleanup: linked tiles + countries dot grid ---------- */
 a.tile { color: inherit; text-decoration: none; }
@@ -575,3 +572,4 @@ a.tile:focus-visible { outline: none; transform: translateY(-3px) rotate(-1deg);
 .key-on { background: var(--orange); }
 .key-next { box-shadow: inset 0 0 0 1.5px var(--purple); }
 .key-legend { white-space: nowrap; }
+@media (max-width: 860px) { .int:has(#quoteOfDay) { min-height: 270px; } }
