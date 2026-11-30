@@ -85,16 +85,23 @@
     $$('.odo').forEach(o => { if (!o.closest('[data-reveal]')) runOdo(o); });
   }
 
-  /* ---------------- dot grid (150 prospects) ---------------- */
+  /* ---------------- dot grid: 197 countries (8 been, top 10 next) ---------------- */
   const grid = $('#dotgrid');
   if (grid) {
+    const TOTAL = 197, BEEN = 8, NEXT = 10;
     const dots = [];
-    for (let k = 0; k < 150; k++) { const d = document.createElement('i'); grid.appendChild(d); dots.push(d); }
-    dots.forEach((d, k) => setTimeout(() => d.classList.add('on'), reduce ? 0 : 2600 + k * 12));
+    for (let k = 0; k < TOTAL; k++) { const d = document.createElement('i'); grid.appendChild(d); dots.push(d); }
+    // light the visited countries one by one, then mark the top 10
+    dots.forEach((d, k) => {
+      if (k < BEEN) setTimeout(() => d.classList.add('on'), reduce ? 0 : 2600 + k * 140);
+      else if (k < BEEN + NEXT) setTimeout(() => d.classList.add('next'), reduce ? 0 : 2600 + BEEN * 140 + (k - BEEN) * 60);
+    });
+    // a gentle pulse that walks through the visited dots
+    let pi = 0;
     if (!reduce) setInterval(() => {
       dots.forEach(d => d.classList.remove('hi'));
-      for (let k = 0; k < 6; k++) dots[(Math.random() * dots.length) | 0].classList.add('hi');
-    }, 1400);
+      dots[pi].classList.add('hi'); pi = (pi + 1) % BEEN;
+    }, 900);
   }
 
   /* ---------------- "now" feed rotation ---------------- */

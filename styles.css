@@ -565,3 +565,13 @@ img { max-width: 100%; display: block; }
 .qotd q { font-weight: 800; letter-spacing: -.02em; quotes: "“" "”"; }
 .qotd cite { font-style: normal; font-weight: 600; color: var(--ink-2); }
 .qotd cite::before { content: "— "; }
+
+/* ---------- hero cleanup: linked tiles + countries dot grid ---------- */
+a.tile { color: inherit; text-decoration: none; }
+a.tile:focus-visible { outline: none; transform: translateY(-3px) rotate(-1deg); filter: brightness(.94); }
+.dotgrid i.next { background: transparent; box-shadow: inset 0 0 0 1.5px var(--purple); }
+.dotgrid i.on.hi { background: var(--orange); transform: scale(1.4); }
+.key { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin: 0 3px 0 8px; vertical-align: 0; }
+.key-on { background: var(--orange); }
+.key-next { box-shadow: inset 0 0 0 1.5px var(--purple); }
+.key-legend { white-space: nowrap; }
