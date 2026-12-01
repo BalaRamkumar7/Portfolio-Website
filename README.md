@@ -4,6 +4,10 @@ My personal portfolio website, which is currently up and running at **[balaramku
 
 I'm an Honors Statistics & Data Science student at UMass Amherst with a minor in Business. This site brings together my projects, experience, skills and awards, with a bit of who I am off the clock.
 
+## Website
+
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/a9cf8b43-891d-4432-80c8-b137b22cce0b" />
+
 ## Features
 
 - Interactive globe: a hand-drawn canvas globe that shows the distance from your time zone to Harvard, MA, plus views of my path, my travels and the places I want to go next.
