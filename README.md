@@ -19,9 +19,11 @@ I'm an Honors Statistics & Data Science student at UMass Amherst with a minor in
 
 ## Built with
 
-- HTML, CSS and plain JavaScript, with no frameworks, templates or build step
+- HTML, CSS and JavaScript
 - The Canvas API for the globe
 - GitHub Pages for hosting, with a custom domain
+
+The design is inspired by [bfcm.shopify.com](https://bfcm.shopify.com).
 
 ## Project structure
 
