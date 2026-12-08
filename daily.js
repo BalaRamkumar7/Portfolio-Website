@@ -4,9 +4,8 @@
    and every visitor sees the same pick that day. To add more, add a line.
    ========================================================= */
 (() => {
-  const SONGS = [
-    ['Champion', 'Kanye West'],
-  ];
+  // songs come from songs.js (built from the Spotify playlists by tools/update_songs.py)
+  const SONGS = (window.SONGS && window.SONGS.length) ? window.SONGS : [['Champion', 'Kanye West']];
 
   const QUOTES = [
     ['Make each day your masterpiece.', 'John Wooden'],
@@ -39,8 +38,21 @@
     parts.forEach(([tag, text]) => { const n = document.createElement(tag); n.textContent = text; el.appendChild(n); });
   }
 
-  const [title, artist] = pick(SONGS, 0);
-  fill(document.getElementById('songOfDay'), 'Song of the day', [['b', title], ['span', artist]]);
+  // scatter the song pick so consecutive days jump between playlists instead of walking one in order
+  const [rawTitle, artist, list, id] = SONGS[(Math.imul(day, 2654435761) >>> 0) % SONGS.length];
+  // drop "(feat. …)" and "[…]" tags so long titles stay short on the card
+  const title = rawTitle.replace(/\s*[([](feat|ft|with)\.?\s[^)\]]*[)\]]/gi, '').replace(/\s*\[[^\]]*\]/g, '').trim() || rawTitle;
+  const songEl = document.getElementById('songOfDay');
+  fill(songEl, list ? `Song of the day · ${list}` : 'Song of the day', [['b', ''], ['span', artist]]);
+  if (songEl) {
+    const b = songEl.querySelector('b');
+    if (id) {
+      const a = document.createElement('a');
+      a.href = `https://open.spotify.com/track/${encodeURIComponent(id)}`;
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
+      b.appendChild(a);
+    } else b.textContent = title;
+  }
 
   const [quote, who] = pick(QUOTES, 3);
   fill(document.getElementById('quoteOfDay'), 'Quote of the day', [['q', quote], ['cite', who]]);

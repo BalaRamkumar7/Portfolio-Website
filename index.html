@@ -29,11 +29,15 @@
     <svg class="intro-svg" viewBox="0 0 600 600">
       <defs>
         <path id="arcTop" d="M 159 351 A 150 150 0 1 1 441 351" />
-        <path id="arcBot" d="M 82.7 358.2 A 225 225 0 0 0 517.3 358.2" />
+        <path id="arcBot" d="M 116.3 261.0 A 187.8 187.8 0 1 0 483.7 261.0" />
+        <filter id="outline" x="-5%" y="-5%" width="110%" height="110%">
+          <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inner" />
+          <feComposite in="SourceGraphic" in2="inner" operator="out" />
+        </filter>
       </defs>
       <g class="intro-ring">
         <text class="intro-solid" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">BALA RAMKUMAR</textPath></text>
-        <text class="intro-outline" text-anchor="middle"><textPath href="#arcBot" startOffset="50%">STATS &amp; DS '28</textPath></text>
+        <text class="intro-outline" text-anchor="middle" filter="url(#outline)"><textPath href="#arcBot" startOffset="50%">STATS &amp; DS '28</textPath></text>
       </g>
       <g class="intro-globe">
         <circle cx="300" cy="300" r="100" class="g-fill" />
@@ -235,7 +239,7 @@
             <p>A huge music fan. Hip-hop, pop and R&amp;B lead the mix, but almost every genre makes it in.</p>
             <div class="int-chips"><i class="pill p-orange">Hip-hop</i><i class="pill p-purple">Pop</i><i class="pill p-ink">R&amp;B</i><i class="pill p-green">Indie</i><i class="pill p-yellow">Latin</i></div>
             <div class="int-art int-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="int-back"><div class="daily" id="songOfDay"></div><span>Hip-hop to indie to Latin, sometimes in the same ten minutes.</span></div>
+            <div class="int-back"><div class="daily" id="songOfDay"></div><span>Hip-hop to indie to Latin, sometimes in the same ten minutes.</span><a href="https://www.albumoftheyear.org/user/martinvanburen/" class="int-link" target="_blank" rel="noopener">See my music recs ↗</a></div>
           </article>
         </div>
       </div>
@@ -467,6 +471,25 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="script.js"></script>
   <script src="globe.js"></script>
+  <script src="songs.js"></script>
   <script src="daily.js"></script>
+
+  <!-- ambience player (playlists set in music.js) -->
+  <div class="amb" id="amb" hidden>
+    <div class="amb-panel" id="ambPanel" role="dialog" aria-label="Ambience player" aria-hidden="true">
+      <div class="amb-head">
+        <span class="amb-k"><i></i>Ambience</span>
+        <button type="button" class="amb-close" aria-label="Close player">✕</button>
+      </div>
+      <div class="amb-tabs" role="tablist"></div>
+      <div class="amb-frame"></div>
+      <p class="amb-note">Previews play for 30s unless you're signed in to Spotify.</p>
+    </div>
+    <button type="button" class="amb-btn" aria-controls="ambPanel" aria-expanded="false" aria-label="Open ambience player">
+      <span class="amb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="amb-label">Ambience</span>
+    </button>
+  </div>
+  <script src="music.js"></script>
 </body>
 </html>
