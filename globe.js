@@ -192,37 +192,6 @@
 
 
   /* ---------- GPU globe: text-band ocean + solid blue continents (inspired by the BFCM globe) ---------- */
-  function makeOceanTexture() {
-    const TW = 2048, TH = 1024, c = document.createElement('canvas'); c.width = TW; c.height = TH;
-    const g = c.getContext('2d');
-    const font = (w, px) => `${w} ${px}px Inter, system-ui, sans-serif`;
-    g.fillStyle = '#f7f7f5'; g.fillRect(0, 0, TW, TH);
-    const band = (y, h, bg, fg, text, size, weight = 900, pills) => {
-      g.fillStyle = bg; g.fillRect(0, y, TW, h);
-      g.font = font(weight, size); g.textBaseline = 'middle';
-      const w = g.measureText(text).width; let x = 0, n = 0;
-      while (x < TW) {
-        g.fillStyle = fg; g.fillText(text, x, y + h / 2 + size * 0.04); x += w;
-        if (pills) {
-          const [label, color] = pills[n++ % pills.length];
-          g.font = font(800, size * 0.42);
-          const pw = g.measureText(label).width + size * 0.5, ph = size * 0.62, py = y + h / 2 - ph / 2;
-          g.fillStyle = color; g.beginPath(); g.roundRect ? g.roundRect(x, py, pw, ph, 8) : g.rect(x, py, pw, ph); g.fill();
-          g.fillStyle = '#161616'; g.fillText(label, x + size * 0.25, y + h / 2 + size * 0.02);
-          x += pw + size * 0.4; g.font = font(weight, size);
-        }
-      }
-    };
-    band(0, 110, '#161616', '#161616', ' ', 40);
-    band(110, 74, '#161616', '#f7f7f5', '  STATISTICS · DATA SCIENCE · ', 42, 800, [['3.914 GPA', '#c288f7'], ['UMASS', '#f6e8a6'], ['HONORS', '#fcd5c0']]);
-    band(184, 236, '#f7f7f5', '#161616', 'BALA ', 250);
-    band(420, 78, '#161616', '#f7f7f5', '  SPORTS ANALYTICS · MACHINE LEARNING · ', 44, 800, [['~65%', '#f55706'], ['3,376 GAMES', '#c288f7'], ['150+', '#cde9d6']]);
-    band(498, 250, '#f7f7f5', '#161616', 'RAMKUMAR ', 260);
-    band(748, 72, '#161616', '#f7f7f5', '  COURTCOACH · NEARBY · NFL LAB · ', 40, 800, [['BUILDING', '#c288f7'], ['2026', '#f6e8a6']]);
-    band(820, 204, '#f7f7f5', '#161616', 'DATA ', 200);
-    return c;
-  }
-
   const SHELL = 1.055; // continents float this far above the ocean sphere
   const gl = (() => {
     const c = document.createElement('canvas');
@@ -234,7 +203,7 @@
     const fs = `precision highp float;
       uniform vec2 uRes; uniform float uR; uniform vec2 uRot; uniform float uDetail; uniform float uLens; uniform float uHasLand;
       uniform float uShell; uniform float uTime;
-      uniform sampler2D uOcean; uniform sampler2D uLand;
+      uniform sampler2D uLand;
       const float PI = 3.14159265;
       vec2 toUV(vec3 n) {
         float cl = cos(uRot.y), sl = sin(uRot.y);
@@ -242,15 +211,17 @@
         float lon = uRot.x + atan(n.x, n.z * cl - n.y * sl);
         return vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
       }
-      // each text band scrolls around the globe at its own speed/direction (cycles per second)
-      float bandSpeed(float v) {
-        if (v < 0.107) return 0.0;
-        if (v < 0.180) return 0.020;
-        if (v < 0.410) return -0.007;
-        if (v < 0.486) return 0.016;
-        if (v < 0.730) return -0.005;
-        if (v < 0.801) return 0.022;
-        return -0.009;
+      // calm ocean: an even grid of soft grey dots, spaced the same everywhere on the sphere
+      float dots(vec2 uv, float px) {
+        float lat = (0.5 - uv.y) * PI, lon = (uv.x - 0.5) * 2.0 * PI;
+        const float st = 0.040;                          // ~2.3 degrees between dots
+        float latc = floor(lat / st + 0.5) * st;
+        float n = max(1.0, floor(2.0 * PI * cos(latc) / st));
+        float lst = 2.0 * PI / n;
+        float lonc = floor(lon / lst + 0.5) * lst;
+        vec2 d = vec2(lat - latc, (lon - lonc) * cos(lat));
+        float r = st * 0.17;
+        return 1.0 - smoothstep(r - px, r + px, length(d));
       }
       float landAt(vec2 uv) { return texture2D(uLand, uv).r * uHasLand; }
       void main(){
@@ -272,13 +243,12 @@
         float ld = 0.7 + 0.38 * max(dot(no, L), 0.0) - 0.22 * pow(1.0 - no.z, 3.0);
         landCol = landCol * ld + pow(max(dot(reflect(-L, no), vec3(0.0, 0.0, 1.0)), 0.0), 18.0) * 0.22;
 
-        // ocean sphere with moving text bands + land shadow
+        // ocean sphere with the dot grid + land shadow
         vec3 oceanCol = vec3(0.0); float oceanA = 0.0;
         if (d2 < 1.0) {
           vec3 n = vec3(p, sqrt(1.0 - d2));
           vec2 uv = toUV(n);
-          vec2 tuv = vec2(fract(uv.x + uTime * bandSpeed(uv.y)), uv.y);
-          vec3 ocean = mix(texture2D(uOcean, tuv).rgb, vec3(0.075), uDetail);
+          vec3 ocean = mix(vec3(0.085), vec3(0.30), dots(uv, px * 0.9) * (1.0 - uDetail));
           vec3 sdir = normalize(n + L * (uShell - 1.0) * 2.2);
           float sh = smoothstep(0.3, 0.7, landAt(toUV(sdir)));
           ocean *= 1.0 - 0.42 * sh * (1.0 - uDetail);
@@ -299,7 +269,7 @@
     const buf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, buf);
     g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
     const loc = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
-    const U = {}; ['uRes', 'uR', 'uRot', 'uDetail', 'uLens', 'uHasLand', 'uShell', 'uTime', 'uOcean', 'uLand'].forEach(k => U[k] = g.getUniformLocation(prog, k));
+    const U = {}; ['uRes', 'uR', 'uRot', 'uDetail', 'uLens', 'uHasLand', 'uShell', 'uTime', 'uLand'].forEach(k => U[k] = g.getUniformLocation(prog, k));
     const tex = (unit, src) => {
       const t = g.createTexture(); g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, t);
       g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
@@ -309,10 +279,7 @@
       return t;
     };
     tex(1, null); g.uniform1i(U.uLand, 1); g.uniform1f(U.uHasLand, 0);
-    tex(0, null); g.uniform1i(U.uOcean, 0);
     g.enable(g.BLEND); g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
-    const fontsReady = document.fonts ? document.fonts.load('900 100px Inter').then(() => document.fonts.load('800 40px Inter')).catch(() => {}) : Promise.resolve();
-    fontsReady.then(() => { g.useProgram(prog); tex(0, makeOceanTexture()); });
     return {
       el: c,
       size(w, h) { c.width = w; c.height = h; g.viewport(0, 0, w, h); },
@@ -483,7 +450,9 @@
     const fr = Math.min(10, (now - (lastNow || now)) / 16.7 || 1); lastNow = now; // frame-rate independent easing
     const ease = (a) => 1 - Math.pow(1 - a, fr);
     if (!dragging) {
-      if (mode === 'spin' || mode === 'travel' || mode === 'wish') { tgt.lon = cur.lon + ((reduce ? 0 : (mode !== 'spin' ? 0.12 : 0.18)) + velLon) * fr; velLon *= Math.pow(0.95, fr); }
+      // My path stays where you leave it after a drag: no auto-spin, no fling
+      if (mode === 'spin' && lastMode === 'path') velLon = 0;
+      else if (mode === 'spin' || mode === 'travel' || mode === 'wish') { tgt.lon = cur.lon + ((reduce ? 0 : (mode !== 'spin' ? 0.12 : 0.18)) + velLon) * fr; velLon *= Math.pow(0.95, fr); }
       const dl = ((tgt.lon - cur.lon + 540) % 360) - 180;
       cur.lon += dl * ease(0.07); cur.lat += (tgt.lat - cur.lat) * ease(0.07);
       cur.k = Math.exp(Math.log(cur.k) + (Math.log(tgt.k) - Math.log(cur.k)) * ease(0.06));
