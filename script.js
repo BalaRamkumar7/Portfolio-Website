@@ -107,8 +107,9 @@
   /* ---------------- "now" feed rotation ---------------- */
   const feed = $('#feed');
   const items = [
+    ['INTERN', 'ANALYTICS AT', 'SAMFORD CSA', 'DEC 2026 →', 'p-purple'],
     ['FOUNDER', 'BUILDING', 'NEARBY APP', 'JUL 2026 →', 'p-orange'],
-    ['IN PROGRESS', 'SHIPPING', 'COURTCOACH', '2026', 'p-purple'],
+    ['IN PROGRESS', 'SHIPPING', 'COURTCOACH', '2026', 'p-yellow'],
     ['STUDENT', 'HONORS AT', 'UMASS AMHERST', "'28", 'p-green'],
     ['INSTRUCTOR', 'TAUGHT AT', 'iD TECH', 'SUMMER 2026', 'p-blue'],
   ];

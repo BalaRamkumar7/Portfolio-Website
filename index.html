@@ -101,7 +101,7 @@
           </a>
           <a class="tile t-peach" href="#experience">
             <span class="tile-ico">★</span>
-            <b class="odo" data-value="6">6</b>
+            <b class="odo" data-value="7">7</b>
             <small>Roles</small>
           </a>
         </div>
@@ -109,10 +109,10 @@
         <div class="block" data-reveal>
           <div class="block-head"><span>Now</span></div>
           <div class="feed" id="feed">
-            <span class="pill p-orange feed-tag">FOUNDER</span>
-            <span class="feed-mid">BUILDING</span>
-            <span class="pill p-ink feed-what">NEARBY APP</span>
-            <span class="muted feed-when">JUL 2026 →</span>
+            <span class="pill p-purple feed-tag">INTERN</span>
+            <span class="feed-mid">ANALYTICS AT</span>
+            <span class="pill p-ink feed-what">SAMFORD CSA</span>
+            <span class="muted feed-when">DEC 2026 →</span>
           </div>
         </div>
       </div>
@@ -304,17 +304,18 @@
           <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/CourtCoach" target="_blank" rel="noopener">View repo ↗</a>
         </article>
 
-        <article class="card c-orange" data-reveal>
+        <article class="card c-orange has-img" data-reveal>
+          <div class="card-img"><img src="assets/nfl-lab.png" alt="NFL Predictive Intelligence Lab dashboard showing Week 13 win chances for each game next to the betting market" loading="lazy" /></div>
           <div class="card-top"><span class="pill p-ink">Model</span><span class="muted">2026</span></div>
           <h3>NFL Matchup Prediction Lab</h3>
           <p class="card-sub">Win-probability model</p>
-          <p>An end-to-end NFL win-probability model on play-by-play data since 2003, comparing logistic regression, LightGBM and Elo. Log loss lands within 0.02 of the closing betting market.</p>
+          <p>Predicts every NFL game before kickoff from play-by-play data since 2003, using team efficiency, starting-QB quality, Elo and game context. It updates through the season, beats Elo in a walk-forward backtest, and archives every live pick before kickoff on a live dashboard.</p>
           <div class="card-stats">
-            <div class="card-stat"><b>~65%</b><span>accuracy</span></div>
-            <div class="card-stat"><b>3,376</b><span>games<br/>backtested</span></div>
-            <div class="card-stat"><b>33</b><span>pregame<br/>features</span></div>
+            <div class="card-stat"><b>75.7%</b><span>live picks<br/>right in 2026</span></div>
+            <div class="card-stat"><b>3,460</b><span>games<br/>backtested</span></div>
+            <div class="card-stat"><b>~30</b><span>matchup<br/>features</span></div>
           </div>
-          <div class="chips"><span>Python</span><span>LightGBM</span><span>Elo</span><span>EPA/play</span></div>
+          <div class="chips"><span>Python</span><span>scikit-learn</span><span>LightGBM</span><span>DuckDB</span><span>EPA/play</span></div>
           <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/NFL-Predictive-Intelligence-Lab" target="_blank" rel="noopener">View repo ↗</a>
         </article>
 
@@ -353,9 +354,9 @@
           <div class="card-top"><span class="pill p-ink">Live</span><span class="muted">2026</span></div>
           <h3>This Website</h3>
           <p class="card-sub">balaramkumar.com</p>
-          <p>My portfolio, with a design inspired by Shopify’s BFCM site. It features an interactive canvas globe that maps the distance from your time zone to mine, a daily song and quote, and a light/dark theme, hosted on GitHub Pages with a custom domain.</p>
+          <p>My portfolio, with a design inspired by Shopify’s BFCM site. It features an interactive WebGL globe that maps the distance from your time zone to mine, a Spotify ambience player, a song of the day pulled from my playlists, and a light/dark theme, hosted on GitHub Pages with a custom domain.</p>
           <div class="card-stat"><b>4</b><span>interactive<br/>globe views</span></div>
-          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span><span>GitHub Pages</span></div>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WebGL</span><span>GitHub Pages</span></div>
           <a class="btn wipe" data-label="View repo ↗" href="https://github.com/BalaRamkumar7/Portfolio-Website" target="_blank" rel="noopener">View repo ↗</a>
         </article>
       </div>
@@ -380,42 +381,48 @@
     <section class="section" id="experience">
       <div class="sec-head" data-reveal>
         <h2 class="sec-title">Experience</h2>
-        <span class="sec-count">06</span>
+        <span class="sec-count">07</span>
       </div>
       <ol class="xp">
         <li data-reveal>
           <i>1</i>
-          <div><h3>Nearby <span class="pill p-green">Founder</span></h3><p class="muted">Founder / Lead Developer · Self-employed · Amherst, MA</p>
+          <div><h3>Analytics Intern <span class="pill p-purple">Internship</span></h3><p class="org">Center for Sports Analytics at Samford University <span class="muted">· Remote</span></p>
+            <p>Conducting sports analytics research focused on player and game performance, using data to evaluate athletic performance, identify trends and generate actionable insights. Collaborating on research projects through the center, with opportunities to develop original research for publication.</p></div>
+          <span class="when">Dec 2026 – Now</span>
+        </li>
+        <li data-reveal>
+          <i>2</i>
+          <div><h3>Founder &amp; Lead Developer <span class="pill p-green">Startup</span></h3><p class="org">Nearby <span class="muted">· Self-employed · Amherst, MA</span></p>
             <p>Founded and co-developed a real-time campus mapping app, owning both the technical build and the business strategy. It runs on a PostGIS backend, with geospatial search and a weighted algorithm that ranks nearby activities by time, distance and reliability. I turn student feedback into new features, and run the product roadmap, marketing and team goals.</p></div>
           <span class="when">Jul 2026 – Now</span>
         </li>
         <li data-reveal>
-          <i>2</i>
-          <div><h3>iD Tech Camps</h3><p class="muted">Tech Camp Instructor · Waltham, MA</p>
+          <i>3</i>
+          <div><h3>Tech Camp Instructor</h3><p class="org">iD Tech Camps <span class="muted">· Waltham, MA</span></p>
             <p>Led daily activities at a technology summer camp, guiding campers through hands-on Python and Minecraft game development projects, encouraging collaboration and problem-solving, and keeping the environment positive, inclusive and safe.</p></div>
           <span class="when">Jun – Aug 2026</span>
         </li>
         <li data-reveal>
-          <i>3</i>
-          <div><h3>DECA <span class="pill p-orange">ICDC 2026</span></h3><p class="muted">Member / Competitor · UConn chapter</p>
+          <i>4</i>
+          <div><h3>Member &amp; Competitor <span class="pill p-orange">ICDC 2026</span></h3><p class="org">DECA <span class="muted">· UConn chapter</span></p>
             <p>Selected to compete internationally at DECA ICDC 2026, qualifying among the top ~4–10% of 25,000+ members, after weekly case-study practice, role-play simulations and event prep.</p></div>
           <span class="when">Sep 2025 – May 2026</span>
         </li>
         <li data-reveal>
-          <i>4</i>
-          <div><h3>U.S. Soccer Federation <span class="pill p-blue">4+ years</span></h3><p class="muted">USSF Certified Soccer Referee</p>
+          <i>5</i>
+          <div><h3>Certified Soccer Referee <span class="pill p-blue">4+ years</span></h3><p class="org">U.S. Soccer Federation</p>
             <p>Officiated competitive youth soccer matches, enforcing the rules and keeping play fair and safe in a fast-paced environment. Managed game flow, communicated decisions clearly to players and coaches, and handled conflicts calmly under pressure.</p></div>
           <span class="when">Jun 2021 – Aug 2025</span>
         </li>
         <li data-reveal>
-          <i>5</i>
-          <div><h3>Harvard Public Schools</h3><p class="muted">Member, Student Advisory Council · Harvard, MA</p>
+          <i>6</i>
+          <div><h3>Student Advisory Council Member</h3><p class="org">Harvard Public Schools <span class="muted">· Harvard, MA</span></p>
             <p>Worked with district administrators and school leadership on operations, student concerns and policy ideas, representing the student body and helping plan school-wide initiatives and events.</p></div>
           <span class="when">Sep 2024 – Jun 2025</span>
         </li>
         <li data-reveal>
-          <i>6</i>
-          <div><h3>Peak Innovations</h3><p class="muted">Product Engineering Intern · Remote</p>
+          <i>7</i>
+          <div><h3>Product Engineering Intern <span class="pill p-purple">Internship</span></h3><p class="org">Peak Innovations <span class="muted">· Remote</span></p>
             <p>Contributed to CAD development and product redesign for a lacrosse helmet prototype as part of an eight-week consulting engagement. Conducted engineering research, collaborated with teammates and company stakeholders through iterative design reviews, and presented final prototype recommendations directly to the company founder.</p></div>
           <span class="when">Sep 2024 – Jan 2025</span>
         </li>
